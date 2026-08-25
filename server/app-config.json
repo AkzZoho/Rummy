@@ -1,0 +1,9 @@
+{
+  "command": "npm start",
+  "stack": "node18",
+  "memory": 256,
+  "env_variables": {},
+  "scripts": {
+    "predeploy": "npm install && npm run build"
+  }
+}

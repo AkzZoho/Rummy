@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node src/index.js",
+    "build": "rm -rf public && cd ../client && npm install && npm run build && cd ../server && cp -r ../client/dist public",
     "test": "node test/validator.test.js && node test/room.test.js"
   },
   "dependencies": {

@@ -53,6 +53,42 @@ cd ../server && npm start
 
 The server serves the built client from `client/dist` and listens on `PORT` (default `4000`).
 
+## Deploying to Zoho Catalyst (AppSail)
+
+The app is set up as a single self-contained unit for this: `server/` builds the client and
+serves it itself (`npm run build` copies `client/dist` into `server/public`), and it already
+reads the port from `process.env.PORT`, which AppSail sets automatically. `server/app-config.json`
+holds the AppSail config (`command`, `stack`, `memory`, and a `predeploy` script that runs the
+build).
+
+1. Install the CLI and log in:
+   ```bash
+   npm i -g zcatalyst-cli
+   catalyst login
+   ```
+2. From the `server/` directory, initialize a Catalyst project (or link one if you already have
+   one):
+   ```bash
+   cd server
+   catalyst init
+   ```
+   When prompted for resources, choose **AppSail**, then **Catalyst-Managed Runtime** and
+   **Node.js**, and point it at the current directory. The CLI will create/update
+   `app-config.json` here (it fills in a machine-specific `buildPath` - keep the `command`,
+   `stack`, `memory`, and `scripts` values already in the file, or re-add them if the CLI
+   overwrites them).
+3. Deploy:
+   ```bash
+   catalyst deploy
+   ```
+   This zips up `server/` (running the `predeploy` script first, which installs deps and builds
+   the client into `server/public`) and pushes it to your Catalyst project. Once it's live,
+   Catalyst gives you the AppSail service URL to share.
+
+If you'd rather deploy from the Catalyst web console, upload/point it at the `server/` directory
+the same way - just make sure `npm run build` has been run first (or is configured as the
+predeploy step) so `server/public` exists.
+
 ## Tests
 
 The core rummy logic (hand validation, scoring, room/turn state machine) has unit tests:
