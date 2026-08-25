@@ -1,0 +1,359 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  background: #0b3d2e;
+  color: #f1f1f1;
+}
+.app {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Landing */
+.landing {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  text-align: center;
+}
+.landing h1 {
+  margin-bottom: 4px;
+}
+.subtitle {
+  opacity: 0.8;
+  margin-top: 0;
+}
+.landing-card {
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 24px;
+  width: 320px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.landing-card label {
+  text-align: left;
+  font-size: 13px;
+  opacity: 0.8;
+}
+input {
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.25);
+  color: white;
+  font-size: 15px;
+}
+button {
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: none;
+  background: rgba(255, 255, 255, 0.12);
+  color: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+button:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.22);
+}
+button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+button.primary {
+  background: #d4a017;
+  color: #1a1a1a;
+  font-weight: 600;
+}
+button.primary:hover:not(:disabled) {
+  background: #e6b52a;
+}
+button.link-btn {
+  background: transparent;
+  text-decoration: underline;
+  padding: 4px 8px;
+}
+.landing-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.join-row {
+  display: flex;
+  gap: 8px;
+}
+.join-row input {
+  flex: 1;
+  text-transform: uppercase;
+}
+.error {
+  color: #ff8a8a;
+  background: rgba(255, 0, 0, 0.12);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+}
+.error.floating {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+}
+.banner {
+  background: #b45309;
+  text-align: center;
+  padding: 6px;
+  font-size: 13px;
+}
+
+/* Lobby */
+.lobby-room {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  gap: 12px;
+  text-align: center;
+}
+.room-code {
+  letter-spacing: 4px;
+  color: #d4a017;
+}
+.player-list {
+  list-style: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  min-width: 260px;
+}
+.player-list li {
+  padding: 10px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.player-list li:last-child {
+  border-bottom: none;
+}
+.tag {
+  font-size: 11px;
+  background: rgba(255, 255, 255, 0.15);
+  padding: 2px 6px;
+  border-radius: 6px;
+  margin-left: 6px;
+}
+.tag.offline {
+  background: rgba(255, 0, 0, 0.25);
+}
+.hint {
+  opacity: 0.75;
+  font-size: 13px;
+}
+
+/* Game table */
+.game-table {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 12px 16px 24px;
+  gap: 10px;
+}
+.table-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+}
+.opponents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  justify-content: center;
+  padding: 8px;
+}
+.opponent {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  padding: 8px 12px;
+  min-width: 140px;
+  text-align: center;
+}
+.opponent.active-turn {
+  outline: 2px solid #d4a017;
+}
+.opponent-name {
+  font-size: 13px;
+  margin-bottom: 4px;
+}
+.opponent-cards {
+  display: flex;
+  justify-content: center;
+}
+.opponent-cards .card.small {
+  margin-left: -14px;
+}
+.opponent-cards .card.small:first-child {
+  margin-left: 0;
+}
+.opponent-score {
+  font-size: 11px;
+  opacity: 0.7;
+  margin-top: 4px;
+}
+
+.center-piles {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  padding: 10px 0;
+  flex-wrap: wrap;
+}
+.pile {
+  text-align: center;
+}
+.pile.clickable {
+  cursor: pointer;
+}
+.pile.clickable .card {
+  box-shadow: 0 0 0 2px #d4a017;
+}
+.pile-label {
+  font-size: 12px;
+  opacity: 0.75;
+  margin-top: 4px;
+}
+.turn-indicator {
+  font-size: 14px;
+  background: rgba(255, 255, 255, 0.08);
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.results {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  padding: 16px;
+  text-align: center;
+  max-width: 420px;
+  margin: 0 auto;
+}
+.results table {
+  width: 100%;
+  margin: 10px 0;
+  border-collapse: collapse;
+}
+.results td,
+.results th {
+  padding: 6px 10px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.my-hand-section {
+  margin-top: auto;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  padding: 10px;
+}
+.hand-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+  margin-bottom: 6px;
+  padding: 0 4px;
+}
+.my-hand {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  justify-content: center;
+  min-height: 90px;
+}
+.hand-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+
+/* Card */
+.card {
+  width: 56px;
+  height: 80px;
+  border-radius: 8px;
+  background: #fdfdfd;
+  color: #222;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  font-weight: 700;
+  font-size: 18px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.4);
+  user-select: none;
+  flex-shrink: 0;
+}
+.card.small {
+  width: 32px;
+  height: 46px;
+  font-size: 11px;
+}
+.card.placeholder {
+  background: transparent;
+  box-shadow: none;
+}
+.card.face-down {
+  background: repeating-linear-gradient(45deg, #7a1f2b, #7a1f2b 6px, #931f2e 6px, #931f2e 12px);
+  cursor: pointer;
+}
+.card.red {
+  color: #c0202f;
+}
+.card.black {
+  color: #1a1a1a;
+}
+.card.selected {
+  transform: translateY(-12px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.5);
+}
+.card.joker {
+  background: #fef3c7;
+}
+.card .joker-label {
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+.card .rank {
+  line-height: 1;
+}
+.card .suit {
+  line-height: 1;
+  font-size: 20px;
+}
+.wild-badge {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  font-size: 10px;
+  color: #d4a017;
+}
+
+.log {
+  font-size: 11px;
+  opacity: 0.7;
+  max-height: 60px;
+  overflow-y: auto;
+  text-align: center;
+}
